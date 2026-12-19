@@ -385,7 +385,7 @@
       </div>
 
       <div class="card">
-        <h3>2. 五年级上册 8 单元主线关卡 <span style="font-size:12px;color:var(--orange);" id="unitWordHint">词全内置</span></h3>
+        <h3>2. 五年级上册 · 主线 + 拓展词汇 <span style="font-size:12px;color:var(--orange);" id="unitWordHint">词全内置</span></h3>
         <div class="unit-grid" id="unitGrid"></div>
       </div>
     </div>
@@ -586,7 +586,7 @@
   </div>
 
 <script>
-// === 沪教牛津（2022 课标新版）五年级上册 8 单元 121 词 ===
+// === 沪教牛津（2022 课标新版）五年级上册 8 主线单元 + Extend 拓展单元，共 174 词 ===
 const BUILTIN_UNITS = [
   {
     id: 'p1', name: 'Unit 1 · 周末活动',
@@ -689,6 +689,38 @@ const BUILTIN_UNITS = [
       { w: 'relaxed', cn: '放松的', syl: ['re', 'laxed'] }, { w: 'person', cn: '人', syl: ['per', 'son'] },
       { w: 'imagination', cn: '想象；想象力', syl: ['i', 'mag', 'i', 'na', 'tion'] }, { w: 'imagine', cn: '想象', syl: ['i', 'mag', 'ine'] },
       { w: 'all over the world', cn: '世界各地', syl: ['all', 'o', 'ver', 'the', 'world'] }
+    ]
+  },
+  {
+    id: 'p9', name: 'Extend · 拓展词汇',
+    words: [
+      { w: 'dust', cn: '擦去……的灰尘', syl: ['dust'] }, { w: 'shelf', cn: '架子', syl: ['shelf'] },
+      { w: 'water', cn: '浇水（动词）', syl: ['wa', 'ter'] }, { w: 'newspaper', cn: '报纸', syl: ['news', 'pa', 'per'] },
+      { w: 'walk the dog', cn: '遛狗', syl: ['walk', 'the', 'dog'] }, { w: 'soil', cn: '土壤', syl: ['soil'] },
+      { w: 'dry', cn: '干的；（使）变干', syl: ['dry'] }, { w: 'lead', cn: '（狗的）牵引绳', syl: ['lead'] },
+      { w: 'shiny', cn: '闪闪发光的；明亮的', syl: ['shi', 'ny'] }, { w: 'hole', cn: '洞', syl: ['hole'] },
+      { w: 'never', cn: '从不', syl: ['nev', 'er'] }, { w: 'cheese', cn: '奶酪', syl: ['cheese'] },
+      { w: 'chocolate', cn: '巧克力', syl: ['choc', 'o', 'late'] }, { w: 'safe', cn: '安全的', syl: ['safe'] },
+      { w: 'happen', cn: '发生', syl: ['hap', 'pen'] }, { w: 'southwest', cn: '西南', syl: ['south', 'west'] },
+      { w: 'teahouse', cn: '茶馆', syl: ['tea', 'house'] }, { w: 'panda base', cn: '熊猫基地', syl: ['pan', 'da', 'base'] },
+      { w: 'Sichuan Opera', cn: '川剧', syl: ['Si', 'chuan', 'Op', 'e', 'ra'] }, { w: 'hotpot', cn: '火锅', syl: ['hot', 'pot'] },
+      { w: 'hockey', cn: '冰球', syl: ['hock', 'ey'] }, { w: 'pancake', cn: '薄煎饼', syl: ['pan', 'cake'] },
+      { w: 'amazing', cn: '令人惊奇的', syl: ['a', 'maz', 'ing'] }, { w: 'Mount Taishan', cn: '泰山', syl: ['Mount', 'Tai', 'shan'] },
+      { w: 'peak', cn: '山峰', syl: ['peak'] }, { w: 'sunrise', cn: '日出', syl: ['sun', 'rise'] },
+      { w: 'Mont Blanc', cn: '勃朗峰', syl: ['Mont', 'Blanc'] }, { w: 'hike', cn: '远足；徒步旅行', syl: ['hike'] },
+      { w: 'go skiing', cn: '滑雪', syl: ['go', 'ski', 'ing'] }, { w: 'Mount Qomolangma', cn: '珠穆朗玛峰', syl: ['Mount', 'Qo', 'mo', 'lang', 'ma'] },
+      { w: 'straw', cn: '草', syl: ['straw'] }, { w: 'wheat', cn: '小麦', syl: ['wheat'] },
+      { w: 'field', cn: '田地', syl: ['field'] }, { w: 'bamboo', cn: '竹子', syl: ['bam', 'boo'] },
+      { w: 'steamer', cn: '蒸笼', syl: ['steam', 'er'] }, { w: 'carton', cn: '纸盒；硬纸盒', syl: ['car', 'ton'] },
+      { w: 'journey', cn: '旅程', syl: ['jour', 'ney'] }, { w: 'leave', cn: '把……留在某处', syl: ['leave'] },
+      { w: 'blow', cn: '（风或气流）吹；刮', syl: ['blow'] }, { w: 'plastic bottle', cn: '塑料瓶', syl: ['plas', 'tic', 'bot', 'tle'] },
+      { w: 'bin', cn: '垃圾桶', syl: ['bin'] }, { w: 'notebook', cn: '笔记本', syl: ['note', 'book'] },
+      { w: 'relax', cn: '放松', syl: ['re', 'lax'] }, { w: 'fireworks', cn: '烟花', syl: ['fire', 'works'] },
+      { w: 'coal', cn: '煤；煤炭', syl: ['coal'] }, { w: 'midnight', cn: '午夜', syl: ['mid', 'night'] },
+      { w: 'chime', cn: '（钟的）响声', syl: ['chime'] }, { w: 'concert', cn: '音乐会', syl: ['con', 'cert'] },
+      { w: 'part', cn: '角色；部分', syl: ['part'] }, { w: 'worried', cn: '担心的', syl: ['wor', 'ried'] },
+      { w: 'note', cn: '音符', syl: ['note'] }, { w: 'laugh', cn: '（大）笑', syl: ['laugh'] },
+      { w: 'musician', cn: '音乐家', syl: ['mu', 'si', 'cian'] }
     ]
   }
 ];
