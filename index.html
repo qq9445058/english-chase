@@ -375,8 +375,8 @@
 
         <div style="display:flex;align-items:center;justify-content:space-between;background:#F8FAFC;border:1.5px solid var(--border);border-radius:14px;padding:9px 13px;margin-bottom:8px;">
           <div>
-            <div style="font-weight:900;font-size:13px;">🗺️ 当前地图：<span id="mapModeLabel">四年级 · 阳光二次元小镇</span></div>
-            <div style="font-size:11.5px;color:var(--muted);" id="mapUnlockHint">通关 3 个单元或导入词表解锁「五年级 · 星夜霓虹模式」</div>
+            <div style="font-weight:900;font-size:13px;">🗺️ 当前地图：<span id="mapModeLabel">五年级 · 阳光二次元小镇</span></div>
+            <div style="font-size:11.5px;color:var(--muted);" id="mapUnlockHint">通关 3 个单元或导入词表解锁「星夜霓虹模式」</div>
           </div>
           <button class="btn btn-outline" onclick="toggleMapTheme()">切换地图</button>
         </div>
@@ -385,7 +385,7 @@
       </div>
 
       <div class="card">
-        <h3>2. 四年级 6 单元主线关卡 <span style="font-size:12px;color:var(--orange);" id="unitWordHint">146 词全内置</span></h3>
+        <h3>2. 五年级上册 8 单元主线关卡 <span style="font-size:12px;color:var(--orange);" id="unitWordHint">词全内置</span></h3>
         <div class="unit-grid" id="unitGrid"></div>
       </div>
     </div>
@@ -586,110 +586,109 @@
   </div>
 
 <script>
-// === 外研版 四年级上册 完整 146 真词库 ===
+// === 沪教牛津（2022 课标新版）五年级上册 8 单元 121 词 ===
 const BUILTIN_UNITS = [
   {
-    id: 'u1', name: 'Unit 1 · 运动与魔法手环',
+    id: 'p1', name: 'Unit 1 · 周末活动',
     words: [
-      { w: 'star', cn: '明星', syl: ['star'] }, { w: 'ping-pong', cn: '乒乓球', syl: ['ping', 'pong'] },
-      { w: 'kick', cn: '踢', syl: ['kick'] }, { w: 'band', cn: '手环/带', syl: ['band'] },
-      { w: 'very', cn: '非常', syl: ['ve', 'ry'] }, { w: 'fast', cn: '快速地', syl: ['fast'] },
-      { w: 'sure', cn: '肯定的', syl: ['sure'] }, { w: 'hurt', cn: '感到疼痛', syl: ['hurt'] },
-      { w: 'really', cn: '真的', syl: ['real', 'ly'] }, { w: 'wind', cn: '风', syl: ['wind'] },
-      { w: 'ride', cn: '骑自行车', syl: ['ride'] }, { w: 'report', cn: '报告', syl: ['re', 'port'] },
-      { w: 'wheelchair', cn: '轮椅', syl: ['wheel', 'chair'] }, { w: 'far', cn: '远', syl: ['far'] },
-      { w: 'from', cn: '来自', syl: ['from'] }
+      { w: 'go jogging', cn: '去慢跑', syl: ['go', 'jog', 'ging'] }, { w: 'go fishing', cn: '去钓鱼', syl: ['go', 'fish', 'ing'] },
+      { w: 'do chores', cn: '做家务', syl: ['do', 'chores'] }, { w: 'watch TV', cn: '看电视', syl: ['watch', 'TV'] },
+      { w: 'play with friends', cn: '和朋友一起玩', syl: ['play', 'with', 'friends'] }, { w: 'have a picnic', cn: '野餐', syl: ['have', 'a', 'pic', 'nic'] },
+      { w: 'busy', cn: '忙碌的', syl: ['bus', 'y'] }, { w: 'weekend', cn: '周末', syl: ['week', 'end'] },
+      { w: 'plan', cn: '计划', syl: ['plan'] }, { w: 'early', cn: '早的', syl: ['ear', 'ly'] },
+      { w: 'catch', cn: '抓住', syl: ['catch'] }, { w: 'any', cn: '任何', syl: ['an', 'y'] },
+      { w: 'robot', cn: '机器人', syl: ['ro', 'bot'] }, { w: 'sock', cn: '袜子', syl: ['sock'] },
+      { w: 'sweep', cn: '打扫；清扫', syl: ['sweep'] }, { w: 'warm up', cn: '热身', syl: ['warm', 'up'] },
+      { w: 'more ... than', cn: '超过；比……更……', syl: ['more', 'than'] }
     ]
   },
   {
-    id: 'u2', name: 'Unit 2 · 城镇与问路导航',
+    id: 'p2', name: 'Unit 2 · 健康习惯',
     words: [
-      { w: 'town', cn: '城镇', syl: ['town'] }, { w: 'train', cn: '火车', syl: ['train'] },
-      { w: 'station', cn: '车站', syl: ['sta', 'tion'] }, { w: 'supermarket', cn: '超市', syl: ['su', 'per', 'mar', 'ket'] },
-      { w: 'cinema', cn: '电影院', syl: ['ci', 'ne', 'ma'] }, { w: 'bus', cn: '公交车', syl: ['bus'] },
-      { w: 'bus stop', cn: '公交车站', syl: ['bus', 'stop'] }, { w: 'hospital', cn: '医院', syl: ['hos', 'pi', 'tal'] },
-      { w: 'police', cn: '警察', syl: ['po', 'lice'] }, { w: 'shop', cn: '商店', syl: ['shop'] },
-      { w: 'first', cn: '首先', syl: ['first'] }, { w: 'left', cn: '向左', syl: ['left'] },
-      { w: 'then', cn: '然后', syl: ['then'] }, { w: 'straight', cn: '笔直地', syl: ['straight'] },
-      { w: 'turn', cn: '转弯', syl: ['turn'] }, { w: 'there', cn: '在那里', syl: ['there'] },
-      { w: 'surprise', cn: '惊喜', syl: ['sur', 'prise'] }, { w: 'restaurant', cn: '餐馆', syl: ['res', 'tau', 'rant'] },
-      { w: 'way', cn: '道路', syl: ['way'] }, { w: 'thanks', cn: '谢谢', syl: ['thanks'] },
-      { w: 'buy', cn: '购买', syl: ['buy'] }, { w: 'writer', cn: '作家', syl: ['wri', 'ter'] },
-      { w: 'often', cn: '经常', syl: ['of', 'ten'] }, { w: 'between', cn: '在…之间', syl: ['be', 'tween'] },
-      { w: 'street', cn: '街道', syl: ['street'] }, { w: 'place', cn: '地方', syl: ['place'] },
-      { w: 'near', cn: '靠近', syl: ['near'] }, { w: 'map', cn: '地图', syl: ['map'] }
+      { w: 'do exercise', cn: '做运动', syl: ['do', 'ex', 'er', 'cise'] }, { w: 'eat healthy food', cn: '吃健康的食物', syl: ['eat', 'health', 'y', 'food'] },
+      { w: 'drink a lot of water', cn: '多喝水', syl: ['drink', 'a', 'lot', 'of', 'wa', 'ter'] }, { w: 'get enough sleep', cn: '保证充足的睡眠', syl: ['get', 'e', 'nough', 'sleep'] },
+      { w: 'strong', cn: '强壮的', syl: ['strong'] }, { w: 'poster', cn: '海报', syl: ['pos', 'ter'] },
+      { w: 'about', cn: '关于', syl: ['a', 'bout'] }, { w: 'habit', cn: '习惯', syl: ['hab', 'it'] },
+      { w: 'junk food', cn: '垃圾食品', syl: ['junk', 'food'] }, { w: 'must', cn: '必须', syl: ['must'] },
+      { w: 'less', cn: '更少的', syl: ['less'] }, { w: 'hard', cn: '难的', syl: ['hard'] },
+      { w: 'try', cn: '尝试', syl: ['try'] }, { w: 'lie', cn: '躺', syl: ['lie'] },
+      { w: 'stay', cn: '保持；待；暂住', syl: ['stay'] }, { w: 'ill', cn: '生病的', syl: ['ill'] },
+      { w: 'a glass of', cn: '一杯', syl: ['a', 'glass', 'of'] }
     ]
   },
   {
-    id: 'u3', name: 'Unit 3 · 梦想职业大冒险',
+    id: 'p3', name: 'Unit 3 · 方位与城市',
     words: [
-      { w: 'everyone', cn: '每个人', syl: ['ev', 'ery', 'one'] }, { w: 'work', cn: '工作', syl: ['work'] },
-      { w: 'hard', cn: '努力地', syl: ['hard'] }, { w: 'teacher', cn: '教师', syl: ['tea', 'cher'] },
-      { w: 'driver', cn: '司机', syl: ['dri', 'ver'] }, { w: 'firefighter', cn: '消防员', syl: ['fire', 'figh', 'ter'] },
-      { w: 'policeman', cn: '男警察', syl: ['po', 'lice', 'man'] }, { w: 'worker', cn: '工人', syl: ['wor', 'ker'] },
-      { w: 'doctor', cn: '医生', syl: ['doc', 'tor'] }, { w: 'nurse', cn: '护士', syl: ['nurse'] },
-      { w: 'teach', cn: '教授', syl: ['teach'] }, { w: 'sick', cn: '生病的', syl: ['sick'] },
-      { w: 'gardener', cn: '园丁', syl: ['gar', 'de', 'ner'] }, { w: 'garden', cn: '花园', syl: ['gar', 'den'] },
-      { w: 'tall', cn: '高大的', syl: ['tall'] }, { w: 'cleaner', cn: '清洁工', syl: ['clea', 'ner'] },
-      { w: 'fire', cn: '火/火灾', syl: ['fire'] }, { w: 'animal', cn: '动物', syl: ['a', 'ni', 'mal'] },
-      { w: 'grow', cn: '种植', syl: ['grow'] }, { w: 'taxi', cn: '出租车', syl: ['ta', 'xi'] },
-      { w: 'farmer', cn: '农民', syl: ['far', 'mer'] }, { w: 'science', cn: '科学', syl: ['sci', 'ence'] },
-      { w: 'question', cn: '问题', syl: ['ques', 'tion'] }, { w: 'scientist', cn: '科学家', syl: ['sci', 'en', 'tist'] },
-      { w: 'because', cn: '因为', syl: ['be', 'cause'] }, { w: 'panda', cn: '大熊猫', syl: ['pan', 'da'] },
-      { w: 'keeper', cn: '饲养员', syl: ['kee', 'per'] }, { w: 'house', cn: '房子', syl: ['house'] }
+      { w: 'north', cn: '北方', syl: ['north'] }, { w: 'south', cn: '南方', syl: ['south'] },
+      { w: 'east', cn: '东方', syl: ['east'] }, { w: 'west', cn: '西方', syl: ['west'] },
+      { w: 'capital', cn: '首都', syl: ['cap', 'i', 'tal'] }, { w: 'museum', cn: '博物馆', syl: ['mu', 'se', 'um'] },
+      { w: 'palace', cn: '王宫；宫殿', syl: ['pal', 'ace'] }, { w: 'tourist', cn: '游客', syl: ['tour', 'ist'] },
+      { w: 'visit', cn: '参观；拜访', syl: ['vis', 'it'] }, { w: 'northwest', cn: '西北', syl: ['north', 'west'] },
+      { w: 'across', cn: '穿过', syl: ['a', 'cross'] }, { w: 'fish and chips', cn: '炸鱼薯条', syl: ['fish', 'and', 'chips'] },
+      { w: 'popular', cn: '流行的；受欢迎的', syl: ['pop', 'u', 'lar'] }, { w: 'wine', cn: '葡萄酒', syl: ['wine'] },
+      { w: 'on foot', cn: '步行', syl: ['on', 'foot'] }
     ]
   },
   {
-    id: 'u4', name: 'Unit 4 · 跳蚤市场与数字',
+    id: 'p4', name: 'Unit 4 · 假日旅行',
     words: [
-      { w: 'zookeeper', cn: '动物园饲养员', syl: ['zoo', 'kee', 'per'] }, { w: 'bee', cn: '蜜蜂', syl: ['bee'] },
-      { w: 'early', cn: '在早期', syl: ['ear', 'ly'] }, { w: 'go shopping', cn: '逛街购物', syl: ['go', 'shop', 'ping'] },
-      { w: 'fifty', cn: '五十', syl: ['fif', 'ty'] }, { w: 'carrot', cn: '胡萝卜', syl: ['car', 'rot'] },
-      { w: 'thirteen', cn: '十三', syl: ['thir', 'teen'] }, { w: 'seventy', cn: '七十', syl: ['se', 'ven', 'ty'] },
-      { w: 'eleven', cn: '十一', syl: ['e', 'le', 'ven'] }, { w: 'thirty', cn: '三十', syl: ['thir', 'ty'] },
-      { w: 'eighteen', cn: '十八', syl: ['eigh', 'teen'] }, { w: 'eighty', cn: '八十', syl: ['eigh', 'ty'] },
-      { w: 'nineteen', cn: '十九', syl: ['nine', 'teen'] }, { w: 'sixteen', cn: '十六', syl: ['six', 'teen'] },
-      { w: 'twenty', cn: '二十', syl: ['twen', 'ty'] }, { w: 'twelve', cn: '十二', syl: ['twelve'] },
-      { w: 'hundred', cn: '一百', syl: ['hun', 'dred'] }, { w: 'market', cn: '市场', syl: ['mar', 'ket'] },
-      { w: 'skateboard', cn: '滑板', syl: ['skate', 'board'] }, { w: 'noon', cn: '正午', syl: ['noon'] },
-      { w: 'money', cn: '钱', syl: ['mo', 'ney'] }, { w: 'friend', cn: '朋友', syl: ['friend'] },
-      { w: 'flower', cn: '花朵', syl: ['flo', 'wer'] }, { w: 'toy', cn: '玩具', syl: ['toy'] },
-      { w: 'give', cn: '赠送', syl: ['give'] }, { w: 'spend', cn: '花费', syl: ['spend'] },
-      { w: 'save', cn: '存钱', syl: ['save'] }, { w: 'holiday', cn: '假期', syl: ['ho', 'li', 'day'] },
-      { w: 'share', cn: '共享', syl: ['share'] }, { w: 'should', cn: '应该', syl: ['should'] }
+      { w: 'mountain', cn: '山', syl: ['moun', 'tain'] }, { w: 'cave', cn: '洞穴', syl: ['cave'] },
+      { w: 'waterfall', cn: '瀑布', syl: ['wa', 'ter', 'fall'] }, { w: 'hotel', cn: '酒店', syl: ['ho', 'tel'] },
+      { w: 'holiday', cn: '假期', syl: ['hol', 'i', 'day'] }, { w: 'will', cn: '将；将要', syl: ['will'] },
+      { w: 'soon', cn: '很快；马上', syl: ['soon'] }, { w: 'shall', cn: '（表示将来的可能性）将', syl: ['shall'] },
+      { w: 'high-speed train', cn: '高铁', syl: ['high', 'speed', 'train'] }, { w: 'explore', cn: '探索', syl: ['ex', 'plore'] },
+      { w: 'pagoda', cn: '塔', syl: ['pa', 'go', 'da'] }, { w: 'cave house', cn: '窑洞', syl: ['cave', 'house'] },
+      { w: 'famous', cn: '著名的', syl: ['fa', 'mous'] }, { w: 'deep-fried cake', cn: '油炸糕', syl: ['deep', 'fried', 'cake'] },
+      { w: 'wonderful', cn: '令人惊奇的；令人赞叹的', syl: ['won', 'der', 'ful'] }, { w: 'view', cn: '景色；风景', syl: ['view'] }
     ]
   },
   {
-    id: 'u5', name: 'Unit 5 · 图形与美味世界',
+    id: 'p5', name: 'Unit 5 · 植物生长',
     words: [
-      { w: 'shape', cn: '形状', syl: ['shape'] }, { w: 'chocolate', cn: '巧克力', syl: ['cho', 'co', 'late'] },
-      { w: 'triangle', cn: '三角形', syl: ['tri', 'an', 'gle'] }, { w: 'circle', cn: '圆形', syl: ['cir', 'cle'] },
-      { w: 'rectangle', cn: '长方形', syl: ['rec', 'tan', 'gle'] }, { w: 'square', cn: '正方形', syl: ['square'] },
-      { w: 'into', cn: '进入', syl: ['in', 'to'] }, { w: 'tummy', cn: '肚子', syl: ['tum', 'my'] },
-      { w: 'yummy', cn: '美味的', syl: ['yum', 'my'] }, { w: 'wheel', cn: '车轮', syl: ['wheel'] },
-      { w: 'another', cn: '另一个', syl: ['a', 'no', 'ther'] }, { w: 'a lot', cn: '许多', syl: ['a', 'lot'] },
-      { w: 'line', cn: '线条', syl: ['line'] }
+      { w: 'get sunlight', cn: '获取阳光', syl: ['get', 'sun', 'light'] }, { w: 'get food and water', cn: '获取食物和水', syl: ['get', 'food', 'and', 'wa', 'ter'] },
+      { w: 'grow', cn: '生长', syl: ['grow'] }, { w: 'change', cn: '变化', syl: ['change'] },
+      { w: 'move', cn: '移动', syl: ['move'] }, { w: 'living', cn: '有生命的', syl: ['liv', 'ing'] },
+      { w: 'non-living', cn: '无生命的', syl: ['non', 'liv', 'ing'] }, { w: 'thing', cn: '东西', syl: ['thing'] },
+      { w: 'air', cn: '空气', syl: ['air'] }, { w: 'by themselves', cn: '独自地；无需外力地', syl: ['by', 'them', 'selves'] },
+      { w: 'important', cn: '重要的', syl: ['im', 'por', 'tant'] }, { w: 'by itself', cn: '独自地；无需外力地', syl: ['by', 'it', 'self'] },
+      { w: 'look around', cn: '环顾', syl: ['look', 'a', 'round'] }
     ]
   },
   {
-    id: 'u6', name: 'Unit 6 + Plays · 动物与戏剧',
+    id: 'p6', name: 'Unit 6 · 绿色环保',
     words: [
-      { w: 'zoo', cn: '动物园', syl: ['zoo'] }, { w: 'sky', cn: '天空', syl: ['sky'] },
-      { w: 'neck', cn: '脖子', syl: ['neck'] }, { w: 'strong', cn: '强壮的', syl: ['strong'] },
-      { w: 'brave', cn: '勇敢的', syl: ['brave'] }, { w: 'heavy', cn: '重的', syl: ['hea', 'vy'] },
-      { w: 'giraffe', cn: '长颈鹿', syl: ['gi', 'raffe'] }, { w: 'lion', cn: '狮子', syl: ['li', 'on'] },
-      { w: 'elephant', cn: '大象', syl: ['e', 'le', 'phant'] }, { w: 'horse', cn: '马', syl: ['horse'] },
-      { w: 'sheep', cn: '绵羊', syl: ['sheep'] }, { w: 'climb', cn: '攀登', syl: ['climb'] },
-      { w: 'slow', cn: '缓慢的', syl: ['slow'] }, { w: 'perfect', cn: '完美的', syl: ['per', 'fect'] },
-      { w: 'pet', cn: '宠物', syl: ['pet'] }, { w: 'hamster', cn: '仓鼠', syl: ['ham', 'ster'] },
-      { w: 'cute', cn: '可爱的', syl: ['cute'] }, { w: 'parrot', cn: '鹦鹉', syl: ['par', 'rot'] },
-      { w: 'shelter', cn: '避难所', syl: ['shel', 'ter'] }, { w: 'catch', cn: '接住', syl: ['catch'] },
-      { w: 'grass', cn: '青草', syl: ['grass'] }, { w: 'farm', cn: '农场', syl: ['farm'] },
-      { w: 'city', cn: '城市', syl: ['ci', 'ty'] }, { w: 'party', cn: '聚会', syl: ['par', 'ty'] },
-      { w: 'gift', cn: '礼物', syl: ['gift'] }, { w: 'address', cn: '地址', syl: ['ad', 'dress'] },
-      { w: 'snow', cn: '雪', syl: ['snow'] }, { w: 'knock', cn: '敲门', syl: ['knock'] },
-      { w: 'hunter', cn: '猎人', syl: ['hun', 'ter'] }, { w: 'story', cn: '故事', syl: ['sto', 'ry'] },
-      { w: 'never', cn: '决不', syl: ['ne', 'ver'] }, { w: 'trust', cn: '信任', syl: ['trust'] }
+      { w: 'smoke', cn: '烟', syl: ['smoke'] }, { w: 'dirty', cn: '脏的', syl: ['dir', 'ty'] },
+      { w: 'rubbish', cn: '垃圾', syl: ['rub', 'bish'] }, { w: 'recycle', cn: '回收利用', syl: ['re', 'cy', 'cle'] },
+      { w: 'reduce', cn: '减少', syl: ['re', 'duce'] }, { w: 'natural resources', cn: '自然资源', syl: ['nat', 'u', 'ral', 're', 'sour', 'ces'] },
+      { w: 'call', cn: '把……叫作', syl: ['call'] }, { w: 'wood', cn: '木材', syl: ['wood'] },
+      { w: 'land', cn: '土地', syl: ['land'] }, { w: 'why', cn: '为什么', syl: ['why'] },
+      { w: 'clean', cn: '干净的', syl: ['clean'] }, { w: 'hurt', cn: '伤害', syl: ['hurt'] },
+      { w: 'factory', cn: '工厂', syl: ['fac', 'to', 'ry'] }, { w: 'near', cn: '在……附近', syl: ['near'] },
+      { w: 'those', cn: '那些', syl: ['those'] }, { w: 'turn off', cn: '关掉', syl: ['turn', 'off'] }
+    ]
+  },
+  {
+    id: 'p7', name: 'Unit 7 · 中西节日',
+    words: [
+      { w: 'aunt', cn: '阿姨；姑母；姨母；伯母；舅母；婶母', syl: ['aunt'] }, { w: 'uncle', cn: '舅父；叔父；伯父；姑父；姨父', syl: ['un', 'cle'] },
+      { w: 'together', cn: '一起', syl: ['to', 'geth', 'er'] }, { w: 'celebrate', cn: '庆祝', syl: ['cel', 'e', 'brate'] },
+      { w: 'main', cn: '主要的', syl: ['main'] }, { w: 'eve', cn: '前夕', syl: ['eve'] },
+      { w: 'stocking', cn: '长筒袜', syl: ['stock', 'ing'] }, { w: 'visit relatives', cn: '拜访亲戚；探亲', syl: ['vis', 'it', 'rel', 'a', 'tives'] },
+      { w: 'eat mooncakes', cn: '吃月饼', syl: ['eat', 'moon', 'cakes'] }, { w: 'have a dragon boat race', cn: '进行龙舟比赛', syl: ['have', 'a', 'dra', 'gon', 'boat', 'race'] },
+      { w: 'watch lanterns', cn: '赏花灯', syl: ['watch', 'lan', 'terns'] }, { w: 'next month', cn: '下个月', syl: ['next', 'month'] },
+      { w: 'make jiaozi', cn: '包饺子', syl: ['make', 'jiao', 'zi'] }, { w: 'watch a lion dance', cn: '观看舞狮表演', syl: ['watch', 'a', 'li', 'on', 'dance'] },
+      { w: 'have a big meal', cn: '吃大餐', syl: ['have', 'a', 'big', 'meal'] }, { w: 'put up', cn: '搭建；张贴；挂起', syl: ['put', 'up'] }
+    ]
+  },
+  {
+    id: 'p8', name: 'Unit 8 · 情感与想象',
+    words: [
+      { w: 'fast', cn: '快的', syl: ['fast'] }, { w: 'slow', cn: '慢的', syl: ['slow'] },
+      { w: 'excited', cn: '兴奋的', syl: ['ex', 'cit', 'ed'] }, { w: 'unhappy', cn: '不开心的', syl: ['un', 'hap', 'py'] },
+      { w: 'feel', cn: '觉得；感到', syl: ['feel'] }, { w: 'feeling', cn: '感情；情绪', syl: ['feel', 'ing'] },
+      { w: 'relaxed', cn: '放松的', syl: ['re', 'laxed'] }, { w: 'person', cn: '人', syl: ['per', 'son'] },
+      { w: 'imagination', cn: '想象；想象力', syl: ['i', 'mag', 'i', 'na', 'tion'] }, { w: 'imagine', cn: '想象', syl: ['i', 'mag', 'ine'] },
+      { w: 'all over the world', cn: '世界各地', syl: ['all', 'o', 'ver', 'the', 'world'] }
     ]
   }
 ];
@@ -1025,7 +1024,7 @@ function claimBounty(key, rewardCoins, rewardXp) {
 }
 function toggleMapTheme() {
   if (!nightTheme && !isNightUnlocked()) {
-    alert('通关任意 3 个四年级单元、升到王者段位或导入自家词表即可解锁「五年级 · 星夜霓虹模式」！');
+    alert('通关任意 3 个单元、升到王者段位或导入自家词表即可解锁「星夜霓虹模式」！');
     return;
   }
   nightTheme = !nightTheme; refreshLobby();
@@ -1060,7 +1059,9 @@ function refreshLobby() {
   document.getElementById('coinBalance').textContent = coins;
   document.getElementById('lobbyRankPill').textContent = `${rk.title} · Lv.${getLevel()}（金币×${rk.coinMult}）`;
   document.getElementById('wrongCount').textContent = wrongWords.length;
-  document.getElementById('mapModeLabel').textContent = nightTheme ? '五年级进阶 · 星夜霓虹小镇' : '四年级 · 阳光二次元小镇';
+  const totalWords = BUILTIN_UNITS.reduce((n, u) => n + u.words.length, 0);
+  document.getElementById('unitWordHint').textContent = `${totalWords} 词全内置`;
+  document.getElementById('mapModeLabel').textContent = nightTheme ? '五年级进阶 · 星夜霓虹小镇' : '五年级 · 阳光二次元小镇';
 
   const bounties = [
     { k: 'tasks', title: '悬赏① 完成6个机关', cur: dailyStats.tasks, req: 6, c: 25, x: 40 },
